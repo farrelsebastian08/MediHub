@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="MediHub — Healthcare Dashboard. Access disease information, medicines references, expert consultations and emergency assistance." />
+  <title>MediHub — Home</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/emergency.css" />
+  <link rel="icon" type="image/png" href="assets/logo/medihub-logo.png" />
+  <style>
+    /* Protect this page from unauthenticated access */
+    body {
+      visibility: hidden;
+    }
+
+    body.ready {
+      visibility: visible;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════
+     NAVBAR — Authenticated (home.html)
+     ══════════════════════════════════════════════════════════ -->
+  <nav class="navbar" id="mainNavbar">
+  <div class="container">
+    <div class="navbar-inner">
+
+      <!-- Logo -->
+      <a href="home.html" class="navbar-logo">
+        <img src="assets/logo/medihub-logo.png" alt="MediHub Logo" />
+        <span class="navbar-logo-text"><span style="color: #279FB0">Medi</span><span style="color: #1A6797">Hub</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="navbar-nav">
+        <a href="home.html" class="active">Home</a>
+        <a href="disease-directory.html">Disease Directory</a>
+        <a href="medicine-list.html">Medicine List</a>
+        <a href="forum-discussion.html">Forum Discussion</a>
+        <a href="expert-consultation.html">Expert Consultation</a>
+      </div>
+
+      <!-- Auth Actions -->
+      <div class="navbar-actions" id="authActions">
+        <a href="#" class="btn btn-danger" id="emergencyCallBtn" data-emergency-trigger>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.58 4.2 2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Emergency Call
+        </a>
+        <div class="profile-dropdown">
+          <button class="profile-btn" id="profileDropdownBtn">
+            <div class="profile-avatar" id="profileInitial">U</div>
+            <span id="profileName">User</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-menu" id="profileDropdownMenu">
+            <a href="#">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              My Profile
+            </a>
+            <a href="#">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93L17.66 6.34A8 8 0 1 0 19.07 17.07"/></svg>
+              Settings
+            </a>
+            <div class="dropdown-divider"></div>
+            <button class="logout-btn" id="logoutBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="home.html" class="active">Home</a>
+      <a href="disease-directory.html">Disease Directory</a>
+      <a href="medicine-list.html">Medicine List</a>
+      <a href="forum-discussion.html">Forum Discussion</a>
+      <a href="expert-consultation.html">Expert Consultation</a>
+      <div class="mobile-nav-actions">
+        <a href="#" class="btn btn-danger btn-full" data-emergency-trigger>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.58 4.2 2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Emergency Call
+        </a>
+        <button class="btn btn-outline btn-full" id="mobileLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <!-- ══════════════════════════════════════════════════════════
+     HERO
+     ══════════════════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+
+        <div class="hero-content">
+          <div class="hero-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            Trusted Healthcare Platform
+          </div>
+
+          <h1 class="hero-title">
+            Your Trusted<br />
+            <span>Healthcare</span><br />
+            Information Hub
+          </h1>
+
+          <p class="hero-desc">
+            Access disease information, medicines references,
+            healthcare discussions, expert consultations,
+            and emergency assistance in one trusted platform.
+          </p>
+
+          <div class="hero-actions">
+            <a href="disease-directory.html" class="btn btn-primary btn-lg">
+              Explore Health Information
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="expert-consultation.html" class="btn btn-outline btn-lg">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              Consult to an Expert
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              Trusted Information
+            </div>
+            <div class="trust-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              Verified by Expert
+            </div>
+            <div class="trust-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              Secure &amp; Private
+            </div>
+            <div class="trust-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              24/7 Support
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="assets/images/hero-illustration.png" alt="Healthcare Illustration" />
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">What Our Users Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar-placeholder">J</div>
+            <div>
+              <div class="testimonial-name">John Davis</div>
+              <div class="testimonial-role">Patient</div>
+            </div>
+          </div>
+          <p class="testimonial-body">MediHub helped me understand my condition better, and connect with the right
+            doctor. Excellent platform!</p>
+          <div class="stars">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar-placeholder" style="background: linear-gradient(135deg,#0D9488,#2563EB);">S
+            </div>
+            <div>
+              <div class="testimonial-name">Dr. Sarah Wilson</div>
+              <div class="testimonial-role">Doctor</div>
+            </div>
+          </div>
+          <p class="testimonial-body">As a doctor, I love how MediHub connects me with patients and allows me to help
+            more people online!</p>
+          <div class="stars">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar-placeholder" style="background: linear-gradient(135deg,#7C3AED,#EF4444);">A
+            </div>
+            <div>
+              <div class="testimonial-name">John Davis</div>
+              <div class="testimonial-role">Patient</div>
+            </div>
+          </div>
+          <p class="testimonial-body">Thanks to MediHub, I got clear information about my condition and was quickly
+            matched with a doctor who could help.</p>
+          <div class="stars">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-brand-logo">
+            <img src="assets/logo/medihub-logo.png" alt="MediHub" />
+            <span><span style="color: #279FB0">Medi</span><span style="color: #1A6797">Hub</span></span>
+          </div>
+          <p class="footer-brand-desc">
+            Medical Information &amp; Community<br /><br />
+            Your trusted healthcare information and community hub. We're here to make healthcare information accessible,
+            reliable, and helpful for everyone.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Disease Directories</a></li>
+            <li><a href="#">Medicine Lists</a></li>
+            <li><a href="forum-discussion.html">Forum Discussion</a></li>
+            <li><a href="expert-consultation.html">Expert Consultation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>For Healthcare Professionals</h4>
+          <ul>
+            <li><a href="#">Join as Doctor</a></li>
+            <li><a href="#">Doctor Login</a></li>
+            <li><a href="#">Hospital Partnership</a></li>
+            <li><a href="#">Pharmacy Partnership</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 MediHub. All rights reserved</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       EMERGENCY OVERLAY MODAL
+       Sits on top of the current page with blurred backdrop.
+       ══════════════════════════════════════════════════════════ -->
+  <div id="emergencyOverlay" class="em-overlay">
+    <div id="emBackdrop" class="em-backdrop"></div>
+
+    <!-- ─── SCREEN 1: Emergency Request ─────────────────────── -->
+    <div id="em-screen-request" class="em-screen">
+
+      <!-- Siren Icon -->
+      <div class="em-siren-wrap">
+        <div class="em-siren-circle">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/>
+            <path d="M11.73 21c.41.36.94.56 1.48.56s1.07-.2 1.48-.56"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <h1 class="em-page-title">
+        <span class="red">Emergency</span> <span class="navy">Medical Assistance</span>
+      </h1>
+      <p class="em-page-subtitle">
+        We will immediately connect you with emergency<br />responders and share your location
+      </p>
+
+      <!-- Alert -->
+      <div class="em-alert">
+        <div class="em-alert-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <div>
+          <h4>Help is on the way!</h4>
+          <p>Our team is preparing emergency assistance for you.</p>
+        </div>
+      </div>
+
+      <!-- Location + Account -->
+      <div class="em-grid-2 section-gap">
+        <div class="em-card">
+          <div class="em-card-icon icon-blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="em-card-body">
+            <h4>Current Location</h4>
+            <p>Jakarta Selatan, DKI Jakarta</p>
+            <div class="em-gps-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              GPS detected
+            </div>
+          </div>
+        </div>
+        <div class="em-card">
+          <div class="em-card-icon icon-blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="em-card-body">
+            <h4>Your Account</h4>
+            <p id="em-user-name">Farrel Sebastian</p>
+            <p id="em-user-phone">+62 812-3456-7770</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emergency Contact -->
+      <div class="em-card card-purple section-gap">
+        <div class="em-card-icon icon-purple">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="em-card-body">
+          <h4>Emergency Contact</h4>
+          <p style="font-weight:600;color:#1E293B;">Robert Betsole (Officer)</p>
+          <p style="color:#3374FF;font-weight:600;">+62 812-9876-5550</p>
+        </div>
+        <div class="em-auto-notify">
+          <div class="badge-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            Auto Notify
+          </div>
+          <p>Will be notified when emergency is activated</p>
+        </div>
+      </div>
+
+      <!-- Safety Card -->
+      <div class="em-safety-card section-gap">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:#DBEAFE;color:#2563EB;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <strong style="font-size:15px;color:#1E3A8A;">We prioritize your safety</strong>
+          </div>
+          <p style="font-size:12px;color:#64748B;line-height:1.5;padding-left:48px;">Your location will be shared with emergency services and your emergency contact</p>
+        </div>
+        <img src="assets/ambulance/ambulance.png" alt="Ambulance" class="em-safety-img" onerror="this.style.display='none'" />
+      </div>
+
+      <!-- Warning -->
+      <div class="em-warning-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div>
+          <p>If you pressed this by accident, you can cancel within 20 seconds.</p>
+          <a onclick="closeEmergencyOverlay()">Cancel Emergency Request</a>
+        </div>
+      </div>
+
+      <!-- Call Button -->
+      <button class="btn-call-emergency" onclick="activateEmergencyCall()">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <div class="btn-text">
+          <span class="btn-title">CALL EMERGENCY SERVICES</span>
+          <span class="btn-sub">Connect with responders now</span>
+        </div>
+      </button>
+
+    </div><!-- /#em-screen-request -->
+
+    <!-- ─── SCREEN 2: Emergency Active ───────────────────────── -->
+    <div id="em-screen-active" class="em-screen">
+
+      <!-- Header -->
+      <div class="em-active-header">
+        <button class="em-back-btn" onclick="showScreen('em-screen-request')" aria-label="Back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="em-active-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="em-active-title-block">
+          <h1>Emergency Assistance Active</h1>
+          <p>Stay calm. Help is on the way.</p>
+          <p class="status-red">Responders have been notified and are heading to your location.</p>
+        </div>
+        <button class="em-close-btn" onclick="closeEmergencyOverlay()" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+
+      <!-- Map -->
+      <div class="em-map-box section-gap">
+        <img src="assets/maps/emergency-map.png" alt="Emergency Map" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.parentElement.style.background='#D1D5DB';" />
+        <div class="em-eta-panel">
+          <div class="em-eta-label">ETA</div>
+          <div class="em-eta-time">7</div>
+          <div class="em-eta-unit">Minutes</div>
+          <hr class="em-eta-divider" />
+          <div class="em-eta-dist-label">Distance</div>
+          <div class="em-eta-dist-val">2.5 km Away</div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="em-timeline-card section-gap">
+        <div class="em-timeline">
+          <div class="em-step">
+            <div class="em-step-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <h4>Call Received</h4><p>10:24 AM</p>
+          </div>
+          <div class="em-step">
+            <div class="em-step-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <h4>Dispatcher Assigned</h4><p>10:25 AM</p>
+          </div>
+          <div class="em-step step-active">
+            <div class="em-step-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <h4>Ambulance On The Way</h4><p>10:26 AM</p>
+          </div>
+          <div class="em-step step-pending">
+            <div class="em-step-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <h4>Arrived</h4><p>Est. 10:33 AM</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Responder + Hospital -->
+      <div class="em-grid-2 section-gap">
+        <div class="em-responder-card">
+          <div class="em-card-label">Responder</div>
+          <div class="em-responder-header">
+            <img src="assets/emergency/responder-photo.png" alt="Irvan Pratama" class="em-responder-photo" onerror="this.style.display='none';" />
+            <div>
+              <div class="em-responder-name">Irvan Pratama <span class="em-badge-pill">Paramedic</span></div>
+              <div class="em-responder-role">Emergency Medical Technician</div>
+              <div class="em-rating">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                4.9 <span style="font-weight:400;color:#64748B;">(128 reviews)</span>
+              </div>
+            </div>
+          </div>
+          <div class="em-detail-row">
+            <span class="em-detail-label">Unit</span>
+            <span class="em-detail-val">AMB-24</span>
+          </div>
+          <div class="em-detail-row">
+            <span class="em-detail-label">Phone</span>
+            <span class="em-detail-val">+62 812-3456-7890
+              <button class="em-phone-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.58 4.2 2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+            </span>
+          </div>
+        </div>
+        <div class="em-hospital-card">
+          <div class="em-card-label">Destination Hospital</div>
+          <img src="assets/hospitals/rs-pondok-indah.png" alt="RS Pondok Indah" class="em-hospital-photo" onerror="this.style.background='#E2E8F0';" />
+          <div class="em-hospital-name">RS Pondok Indah <span class="em-badge-pill danger">Emergency Unit</span></div>
+          <div class="em-hospital-dist">2.6 km away</div>
+          <div class="em-addr-row">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Jl. Metro Duta Kav. UE, Jakarta Selatan
+          </div>
+          <div class="em-addr-row phone-link">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.58 4.2 2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            021-7654321
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Notified -->
+      <div class="em-contact-card section-gap">
+        <img src="assets/emergency/contact-photo.png" alt="Robert Betsole" class="em-contact-photo" onerror="this.style.display='none';" />
+        <div class="em-contact-body">
+          <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg> Emergency Contact Notified</h4>
+          <div class="name">Robert Betsole (Officer)</div>
+          <div class="time">Message Sent &nbsp;·&nbsp; 10:25 AM</div>
+        </div>
+        <div class="em-contact-action">
+          <button class="btn-outline-green">View Details</button>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="em-quick-grid section-gap">
+        <button class="em-quick-btn"><div class="q-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.58 4.2 2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><h4>Call Dispatcher</h4><p>Talk to dispatcher</p></button>
+        <button class="em-quick-btn"><div class="q-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h4>Live Chat</h4><p>Chat with team</p></button>
+        <button class="em-quick-btn"><div class="q-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h4>Share Location</h4><p>Share live location</p></button>
+        <button class="em-quick-btn"><div class="q-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h4>Notify Family</h4><p>Update family</p></button>
+      </div>
+
+      <!-- Cancel Bar -->
+      <div class="em-cancel-section">
+        <div class="em-cancel-left">
+          <div class="em-cancel-shield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="em-cancel-text">
+            <h4>Need to cancel?</h4>
+            <p>You can cancel this request within 20 seconds</p>
+          </div>
+        </div>
+        <button class="btn-cancel-req btn-cancel-action" onclick="showCancelConfirm()">
+          Cancel Request (<span class="countdown-timer">20</span>)
+        </button>
+      </div>
+
+    </div><!-- /#em-screen-active -->
+
+    <!-- ─── SCREEN 3: Cancel Confirmation ────────────────────── -->
+    <div id="em-screen-cancel" class="em-screen em-modal-screen">
+
+      <!-- Shield Icon -->
+      <div class="em-modal-icon-wrap">
+        <div class="em-modal-icon-circle">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        </div>
+        <div class="em-modal-badge">!</div>
+      </div>
+
+      <h2 class="em-modal-title">Cancel Emergency Request</h2>
+      <p class="em-modal-desc">Are you sure you want to cancel this request?<br />An ambulance is already on the way.</p>
+
+      <!-- Warning -->
+      <div class="em-modal-warning">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p>Only cancel if emergency assistance is no longer needed.</p>
+      </div>
+
+      <!-- Buttons -->
+      <div class="em-modal-btns">
+        <button class="btn-keep" onclick="keepRequest()">Keep Request</button>
+        <button class="btn-yes-cancel btn-cancel-action" onclick="cancelEmergencyRequest()">
+          Yes, Cancel (<span class="countdown-timer">20</span>s)
+        </button>
+      </div>
+
+    </div><!-- /#em-screen-cancel -->
+
+  </div><!-- /#emergencyOverlay -->
+
+  <script src="js/auth.js"></script>
+  <script src="js/emergency.js"></script>
+  <script>
+    // Guard: redirect to index if not logged in
+    (function () {
+      if (localStorage.getItem('medihub_isLoggedIn') !== 'true') {
+        window.location.href = 'index.html';
+      } else {
+        document.body.classList.add('ready');
+      }
+    })();
+
+    // Mobile logout
+    const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
+    if (mobileLogoutBtn) {
+      mobileLogoutBtn.addEventListener('click', function () {
+        localStorage.removeItem('medihub_isLoggedIn');
+        localStorage.removeItem('medihub_currentUser');
+        window.location.href = 'index.html';
+      });
+    }
+  </script>
+</body>
+
+</html>

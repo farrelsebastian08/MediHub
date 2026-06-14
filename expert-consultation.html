@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MediHub Expert Consultation — Connect with verified healthcare professionals via video call or chat for personalized medical advice." />
+  <title>Expert Consultation — MediHub</title>
+  <link rel="icon" type="image/png" href="assets/logo/medihub-logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/emergency.css" />
+  <link rel="stylesheet" href="css/expert-consultation.css?v=9" />
+  <style>
+    body { visibility: hidden; }
+    body.ready { visibility: visible; }
+  </style>
+</head>
+<body class="ec-page">
+
+  <!-- ══════════════════════════════════════════════════════
+       NAVBAR
+       ══════════════════════════════════════════════════════ -->
+<nav class="navbar" id="mainNavbar">
+  <div class="container">
+    <div class="navbar-inner">
+
+      <!-- Logo -->
+      <a href="home.html" class="navbar-logo">
+        <img src="assets/logo/medihub-logo.png" alt="MediHub Logo" />
+        <span class="navbar-logo-text"><span style="color: #279FB0">Medi</span><span style="color: #1A6797">Hub</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="navbar-nav">
+        <a href="home.html">Home</a>
+        <a href="disease-directory.html">Disease Directory</a>
+        <a href="medicine-list.html">Medicine List</a>
+        <a href="forum-discussion.html">Forum Discussion</a>
+        <a href="expert-consultation.html" class="active">Expert Consultation</a>
+      </div>
+
+      <!-- Auth Actions -->
+      <div class="navbar-actions" id="authActions">
+        <a href="#" class="btn btn-danger" id="emergencyCallBtn" data-emergency-trigger>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.58 4.2 2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Emergency Call
+        </a>
+        <div class="profile-dropdown">
+          <button class="profile-btn" id="profileDropdownBtn">
+            <div class="profile-avatar" id="profileInitial">U</div>
+            <span id="profileName">User</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dropdown-menu" id="profileDropdownMenu">
+            <a href="#">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              My Profile
+            </a>
+            <a href="#">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93L17.66 6.34A8 8 0 1 0 19.07 17.07"/></svg>
+              Settings
+            </a>
+            <div class="dropdown-divider"></div>
+            <button class="logout-btn" id="logoutBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="home.html">Home</a>
+      <a href="disease-directory.html">Disease Directory</a>
+      <a href="medicine-list.html">Medicine List</a>
+      <a href="forum-discussion.html">Forum Discussion</a>
+      <a href="expert-consultation.html" class="active">Expert Consultation</a>
+      <div class="mobile-nav-actions">
+        <a href="#" class="btn btn-danger btn-full" data-emergency-trigger>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.58 4.2 2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Emergency Call
+        </a>
+        <button class="btn btn-outline btn-full" id="mobileLogoutBtn">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <!-- ══════════════════════════════════════════════════════
+       MAIN CONTENT
+       ══════════════════════════════════════════════════════ -->
+  <main>
+    <div class="ec-content">
+
+      <!-- ══ CONSULTATION TYPE ════════════════════════════ -->
+      <section aria-labelledby="consult-type-heading">
+        <h1 class="ec-section-title" id="consult-type-heading">Choose Your Consultation Type</h1>
+        <p class="ec-section-sub">Select how you want to connect with our healthcare professionals</p>
+
+        <div class="ec-consult-grid">
+          <!-- Video Card -->
+          <div class="ec-consult-card" data-type="video" role="button" tabindex="0" aria-pressed="false" id="ecCardVideo">
+            <div class="ec-consult-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"/>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+              </svg>
+            </div>
+            <div class="ec-consult-info">
+              <h3>One-on-One Video Call</h3>
+              <p>Talk face-to-face with a doctor via secure video call for a personal consultations.</p>
+            </div>
+          </div>
+
+          <!-- Chat Card -->
+          <div class="ec-consult-card active" data-type="chat" role="button" tabindex="0" aria-pressed="true" id="ecCardChat">
+            <div class="ec-consult-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <div class="ec-consult-info">
+              <h3>Chat with Doctor</h3>
+              <p>Chat with doctors in real-time and get answers to your health questions quickly and easily.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ DOCTOR SELECTION ═════════════════════════════ -->
+      <section aria-labelledby="doctor-select-heading">
+        <h2 class="ec-section-title" id="doctor-select-heading">Select a Doctor</h2>
+        <p class="ec-section-sub">Choose a healthcare professional that fits your need</p>
+
+        <div class="ec-doctor-container">
+          <!-- Filter Bar -->
+          <div class="ec-filter-bar">
+            <button class="ec-filter-btn active" data-filter="all">All Specialties</button>
+            <button class="ec-filter-btn" data-filter="available">Available Now</button>
+            <div class="ec-search-input-wrap">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              <input
+                type="text"
+                id="ecSearchInput"
+                placeholder="Select doctor by name or specialty..."
+                aria-label="Search doctors"
+              />
+            </div>
+            <span class="ec-sort-label">Sort by :</span>
+          </div>
+
+          <!-- Doctor List — rendered by JS -->
+          <div class="ec-doctor-list" id="ecDoctorList" aria-live="polite"></div>
+          <div class="ec-no-results" id="ecNoResults">No doctors found matching your search.</div>
+        </div>
+      </section>
+
+      <!-- ══ INFO SPLIT ═══════════════════════════════════ -->
+      <div class="ec-info-grid">
+
+        <!-- How It Works -->
+        <div class="ec-info-card">
+          <h2 class="ec-info-title">How It Works</h2>
+          <div class="ec-steps">
+            <div class="ec-step">
+              <div class="ec-step-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                </svg>
+                <span class="ec-step-num">1</span>
+              </div>
+              <div class="ec-step-body">
+                <h4>Choose Consultation Type</h4>
+                <p>Select between video call or chat based on your preference.</p>
+              </div>
+            </div>
+            <div class="ec-step">
+              <div class="ec-step-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span class="ec-step-num">2</span>
+              </div>
+              <div class="ec-step-body">
+                <h4>Select a Doctor</h4>
+                <p>Browse our verified doctors and choose the right specialist.</p>
+              </div>
+            </div>
+            <div class="ec-step">
+              <div class="ec-step-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="ec-step-num">3</span>
+              </div>
+              <div class="ec-step-body">
+                <h4>Start Consultation</h4>
+                <p>Begin your consultation and get personalized medical advice.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why MediHub -->
+        <div class="ec-info-card">
+          <h2 class="ec-info-title">Why Consult on MediHub?</h2>
+          <div class="ec-benefits">
+            <div class="ec-benefit">
+              <div class="ec-benefit-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="ec-benefit-body">
+                <h4>100% Verified Doctors</h4>
+                <p>Only licensed and verified healthcare professionals. Select between video call or chat based on your preference.</p>
+              </div>
+            </div>
+            <div class="ec-benefit">
+              <div class="ec-benefit-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="ec-benefit-body">
+                <h4>Secure &amp; Private</h4>
+                <p>Your health information is encrypted and kept confidential.</p>
+              </div>
+            </div>
+            <div class="ec-benefit">
+              <div class="ec-benefit-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <div class="ec-benefit-body">
+                <h4>Quick &amp; Easy</h4>
+                <p>Get expert medical advice from the comfort of your home.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══ EMERGENCY CTA ════════════════════════════════ -->
+      <div class="ec-emergency-cta">
+        <h2>Need Immediate Help?</h2>
+        <p>If this is an emergency, please contact your local emergency service immediately.</p>
+        <a href="#" class="ec-btn-find-emergency" data-emergency-trigger>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          Find Emergency Care
+        </a>
+      </div>
+
+    </div><!-- /.ec-content -->
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════════════════════ -->
+  <footer class="ec-footer">
+    <div class="ec-footer-inner">
+      <div class="ec-footer-grid">
+        <div>
+          <a href="home.html" class="ec-footer-logo">
+            <img src="assets/logo/medihub-logo.png" alt="MediHub" />
+            <span class="ec-footer-logo-text">
+              <span style="color:#279FB0">Medi</span><span style="color:#1A6797">Hub</span>
+            </span>
+          </a>
+          <div class="ec-footer-tagline">Medical Information &amp; Community</div>
+          <p class="ec-footer-desc">Your trusted healthcare information and community hub. We're here to make healthcare information accessible, reliable, and helpful for everyone.</p>
+        </div>
+        <div class="ec-footer-col">
+          <h4>Quick Links</h4>
+          <a href="home.html">Home</a>
+          <a href="disease-directory.html">Disease Directories</a>
+          <a href="medicine-list.html">Medicine Lists</a>
+          <a href="forum-discussion.html">Forum Discussion</a>
+          <a href="expert-consultation.html">Expert Consultation</a>
+        </div>
+        <div class="ec-footer-col">
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Contact Us</a>
+          <a href="#">FAQ</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms &amp; Conditions</a>
+        </div>
+        <div class="ec-footer-col">
+          <h4>For Healthcare Professionals</h4>
+          <a href="#">Join as Doctor</a>
+          <a href="#">Doctor Login</a>
+          <a href="#">Hospital Partnership</a>
+          <a href="#">Pharmacy Partnership</a>
+        </div>
+      </div>
+      <div class="ec-footer-bottom">&copy; 2026 MediHub. All rights reserved</div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════
+       CHAT MODAL
+       ══════════════════════════════════════════════════════ -->
+  <div class="ec-modal-backdrop" id="ecChatBackdrop" role="dialog" aria-modal="true" aria-label="Chat with doctor">
+    <div class="ec-chat-modal">
+      <!-- Header -->
+      <div class="ec-chat-header">
+        <div class="ec-chat-avatar" id="ecChatAvatar">D</div>
+        <div class="ec-chat-header-info">
+          <div class="ec-chat-header-name" id="ecChatDoctorName">Doctor Name</div>
+          <div class="ec-chat-header-role" id="ecChatDoctorRole">Specialty</div>
+          <div class="ec-chat-online"><span class="ec-chat-online-dot"></span>Online</div>
+        </div>
+        <button class="ec-chat-close" onclick="closeChatModal()" aria-label="Close chat">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <!-- Messages -->
+      <div class="ec-chat-messages" id="ecChatMessages">
+        <!-- populated by JS -->
+      </div>
+      <!-- Typing indicator -->
+      <div class="ec-typing" id="ecTypingIndicator" style="margin:0 16px 8px;">
+        <span></span><span></span><span></span>
+      </div>
+      <!-- Input -->
+      <div class="ec-chat-input-row">
+        <input type="text" class="ec-chat-input" id="ecChatInput" placeholder="Type your message..." aria-label="Type a message" />
+        <button class="ec-chat-send" onclick="sendChatMessage()" aria-label="Send message">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       VIDEO CONSULTATION MODAL
+       ══════════════════════════════════════════════════════ -->
+  <div class="ec-modal-backdrop" id="ecVideoBackdrop" role="dialog" aria-modal="true" aria-label="Video consultation">
+    <div class="ec-video-modal">
+      <!-- Header -->
+      <div class="ec-video-header">
+        <div class="ec-chat-avatar" id="ecVideoAvatar" style="width:42px;height:42px;border-radius:50%;background:#3374FF;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:700;overflow:hidden;flex-shrink:0;">D</div>
+        <div>
+          <div style="font-size:14px;font-weight:700;color:#1F2937;" id="ecVideoDoctorName">Doctor Name</div>
+          <div style="font-size:12px;color:#6B7280;" id="ecVideoDoctorSpecialty">Specialty</div>
+        </div>
+        <button class="ec-video-close" onclick="closeVideoModal()" aria-label="Close video modal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+
+      <!-- Before call: Appointment info -->
+      <div class="ec-video-info">
+        <div class="ec-video-summary">
+          <div class="ec-video-summary-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <span>Consultation Type: <strong id="ecVideoConsultType">One-on-One Video Call</strong></span>
+          </div>
+          <div class="ec-video-summary-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <span>Estimated Duration: <strong>30 minutes</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Start Call CTA -->
+      <div id="ecStartCallWrap" class="ec-start-call-wrap">
+        <button class="ec-btn-start-call" onclick="startVideoCall()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          Start Video Consultation
+        </button>
+      </div>
+
+      <!-- Video Screens (hidden until call starts) -->
+      <div id="ecVideoScreen" style="display:none;">
+        <div class="ec-video-screens">
+          <div class="ec-video-main">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span id="ecVideoMainLabel">Connecting to doctor...</span>
+          </div>
+          <div class="ec-video-self">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+        </div>
+        <!-- Controls -->
+        <div class="ec-video-controls">
+          <button class="ec-ctrl-btn" id="ecMicBtn" onclick="toggleMic()" aria-label="Toggle microphone">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
+          <button class="ec-ctrl-btn" id="ecCamBtn" onclick="toggleCam()" aria-label="Toggle camera">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          </button>
+          <button class="ec-ctrl-end" onclick="endVideoCall()" aria-label="End call">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.94.38 1.96.62 3 .72A2 2 0 0 1 22 17v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3 5 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72 12 12 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L9.13 10.74a16 16 0 0 0 2.6 3.41z"/>
+              <line x1="23" y1="1" x2="1" y2="23"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="ecToast" role="status" aria-live="polite"></div>
+
+  <!-- ══════════════════════════════════════════════════════
+       EMERGENCY OVERLAY MODAL
+       ══════════════════════════════════════════════════════ -->
+  <div id="emergencyOverlay" class="em-overlay">
+    <div id="emBackdrop" class="em-backdrop"></div>
+
+    <!-- ─── SCREEN 1: Emergency Request ─────────────────────── -->
+    <div id="em-screen-request" class="em-screen">
+
+      <!-- Siren Icon -->
+      <div class="em-siren-wrap">
+        <div class="em-siren-circle">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/>
+            <path d="M11.73 21c.41.36.94.56 1.48.56s1.07-.2 1.48-.56"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <h1 class="em-page-title">
+        <span class="red">Emergency</span> <span class="navy">Medical Assistance</span>
+      </h1>
+      <p class="em-page-subtitle">
+        We will immediately connect you with emergency<br />responders and share your location
+      </p>
+
+      <!-- Alert -->
+      <div class="em-alert">
+        <div class="em-alert-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <div>
+          <h4>Help is on the way!</h4>
+          <p>Our team is preparing emergency assistance for you.</p>
+        </div>
+      </div>
+
+      <!-- Location + Account -->
+      <div class="em-grid-2 section-gap">
+        <div class="em-card">
+          <div class="em-card-icon icon-blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="em-card-body">
+            <h4>Current Location</h4>
+            <p>Jakarta Selatan, DKI Jakarta</p>
+            <div class="em-gps-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              GPS detected
+            </div>
+          </div>
+        </div>
+        <div class="em-card">
+          <div class="em-card-icon icon-blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="em-card-body">
+            <h4>Your Account</h4>
+            <p id="em-user-name">Farrel Sebastian</p>
+            <p id="em-user-phone">+62 812-3456-7770</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emergency Contact -->
+      <div class="em-card card-purple section-gap">
+        <div class="em-card-icon icon-purple">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="em-card-body">
+          <h4>Emergency Contact</h4>
+          <p style="font-weight:600;color:#1E293B;">Robert Betsole (Officer)</p>
+          <p style="color:#3374FF;font-weight:600;">+62 812-9876-5550</p>
+        </div>
+        <div class="em-auto-notify">
+          <div class="badge-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            Auto Notify
+          </div>
+          <p>Will be notified when emergency is activated</p>
+        </div>
+      </div>
+
+      <!-- Safety Card -->
+      <div class="em-safety-card section-gap">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:#DBEAFE;color:#2563EB;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <strong style="font-size:15px;color:#1E3A8A;">We prioritize your safety</strong>
+          </div>
+          <p style="font-size:12px;color:#64748B;line-height:1.5;padding-left:48px;">Your location will be shared with emergency services and your emergency contact</p>
+        </div>
+        <img src="assets/ambulance/ambulance.png" alt="Ambulance" class="em-safety-img" onerror="this.style.display='none'" />
+      </div>
+
+      <!-- Warning -->
+      <div class="em-warning-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div>
+          <p>If you pressed this by accident, you can cancel within 20 seconds.</p>
+          <a onclick="closeEmergencyOverlay()">Cancel Emergency Request</a>
+        </div>
+      </div>
+
+      <!-- Call Button -->
+      <button class="btn-call-emergency" onclick="activateEmergencyCall()">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <div class="btn-text">
+          <span class="btn-title">CALL EMERGENCY SERVICES</span>
+          <span class="btn-sub">Connect with responders now</span>
+        </div>
+      </button>
+
+    </div><!-- /#em-screen-request -->
+
+    <!-- ─── SCREEN 2: Emergency Active ───────────────────────── -->
+    <div id="em-screen-active" class="em-screen">
+
+      <!-- Header -->
+      <div class="em-active-header">
+        <button class="em-back-btn" onclick="showScreen('em-screen-request')" aria-label="Back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="em-active-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="em-active-title-block">
+          <h1>Emergency Assistance Active</h1>
+          <p>Stay calm. Help is on the way.</p>
+          <p class="status-red">Responders have been notified and are heading to your location.</p>
+        </div>
+        <button class="em-close-btn" onclick="closeEmergencyOverlay()" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+
+      <!-- Map -->
+      <div class="em-map-box section-gap">
+        <img src="assets/maps/emergency-map.png" alt="Emergency Map" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.parentElement.style.background='#D1D5DB';" />
+        <div class="em-eta-panel">
+          <div class="em-eta-label">ETA</div>
+          <div class="em-eta-time">7</div>
+          <div class="em-eta-unit">Minutes</div>
+          <hr class="em-eta-divider" />
+          <div class="em-eta-dist-label">Distance</div>
+          <div class="em-eta-dist-val">2.5 km Away</div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="em-timeline-card section-gap">
+        <div class="em-timeline">
+          <div class="em-step">
+            <div class="em-step-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <h4>Call Received</h4><p>10:24 AM</p>
+          </div>
+          <div class="em-step">
+            <div class="em-step-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <h4>Dispatcher Assigned</h4><p>10:25 AM</p>
+          </div>
+          <div class="em-step step-active">
+            <div class="em-step-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <h4>Ambulance On The Way</h4><p>10:26 AM</p>
+          </div>
+          <div class="em-step step-pending">
+            <div class="em-step-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <h4>Arrived</h4><p>Est. 10:33 AM</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Responder + Hospital -->
+      <div class="em-grid-2 section-gap">
+        <div class="em-responder-card">
+          <div class="em-card-label">Responder</div>
+          <div class="em-responder-header">
+            <img src="assets/emergency/responder-photo.png" alt="Irvan Pratama" class="em-responder-photo" onerror="this.style.display='none';" />
+            <div>
+              <div class="em-responder-name">Irvan Pratama <span class="em-badge-pill">Paramedic</span></div>
+              <div class="em-responder-role">Emergency Medical Technician</div>
+              <div class="em-rating">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                4.9 <span style="font-weight:400;color:#64748B;">(128 reviews)</span>
+              </div>
+            </div>
+          </div>
+          <div class="em-detail-row">
+            <span class="em-detail-label">Unit</span>
+            <span class="em-detail-val">AMB-24</span>
+          </div>
+          <div class="em-detail-row">
+            <span class="em-detail-label">Phone</span>
+            <span class="em-detail-val">+62 812-3456-7890
+              <button class="em-phone-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.58 4.2 2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+            </span>
+          </div>
+        </div>
+        <div class="em-hospital-card">
+          <div class="em-card-label">Destination Hospital</div>
+          <img src="assets/hospitals/rs-pondok-indah.png" alt="RS Pondok Indah" class="em-hospital-photo" onerror="this.style.background='#E2E8F0';" />
+          <div class="em-hospital-name">RS Pondok Indah <span class="em-badge-pill danger">Emergency Unit</span></div>
+          <div class="em-hospital-dist">2.6 km away</div>
+          <div class="em-addr-row">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Jl. Metro Duta Kav. UE, Jakarta Selatan
+          </div>
+          <div class="em-addr-row phone-link">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.58 4.2 2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            021-7654321
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Notified -->
+      <div class="em-contact-card section-gap">
+        <img src="assets/emergency/contact-photo.png" alt="Robert Betsole" class="em-contact-photo" onerror="this.style.display='none';" />
+        <div class="em-contact-body">
+          <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg> Emergency Contact Notified</h4>
+          <div class="name">Robert Betsole (Officer)</div>
+          <div class="time">Message Sent &nbsp;·&nbsp; 10:25 AM</div>
+        </div>
+        <div class="em-contact-action">
+          <button class="btn-outline-green">View Details</button>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="em-quick-grid section-gap">
+        <button class="em-quick-btn"><div class="q-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.58 4.2 2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><h4>Call Dispatcher</h4><p>Talk to dispatcher</p></button>
+        <button class="em-quick-btn"><div class="q-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h4>Live Chat</h4><p>Chat with team</p></button>
+        <button class="em-quick-btn"><div class="q-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h4>Share Location</h4><p>Share live location</p></button>
+        <button class="em-quick-btn"><div class="q-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h4>Notify Family</h4><p>Update family</p></button>
+      </div>
+
+      <!-- Cancel Bar -->
+      <div class="em-cancel-section">
+        <div class="em-cancel-left">
+          <div class="em-cancel-shield"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="em-cancel-text">
+            <h4>Need to cancel?</h4>
+            <p>You can cancel this request within 20 seconds</p>
+          </div>
+        </div>
+        <button class="btn-cancel-req btn-cancel-action" onclick="showCancelConfirm()">
+          Cancel Request (<span class="countdown-timer">20</span>)
+        </button>
+      </div>
+
+    </div><!-- /#em-screen-active -->
+
+    <!-- ─── SCREEN 3: Cancel Confirmation ────────────────────── -->
+    <div id="em-screen-cancel" class="em-screen em-modal-screen">
+
+      <!-- Shield Icon -->
+      <div class="em-modal-icon-wrap">
+        <div class="em-modal-icon-circle">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        </div>
+        <div class="em-modal-badge">!</div>
+      </div>
+
+      <h2 class="em-modal-title">Cancel Emergency Request</h2>
+      <p class="em-modal-desc">Are you sure you want to cancel this request?<br />An ambulance is already on the way.</p>
+
+      <!-- Warning -->
+      <div class="em-modal-warning">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p>Only cancel if emergency assistance is no longer needed.</p>
+      </div>
+
+      <!-- Buttons -->
+      <div class="em-modal-btns">
+        <button class="btn-keep" onclick="keepRequest()">Keep Request</button>
+        <button class="btn-yes-cancel btn-cancel-action" onclick="cancelEmergencyRequest()">
+          Yes, Cancel (<span class="countdown-timer">20</span>s)
+        </button>
+      </div>
+
+    </div><!-- /#em-screen-cancel -->
+
+  </div><!-- /#emergencyOverlay -->
+  <!-- ══════════════════════════════════════════════════════
+       SCRIPTS
+       ══════════════════════════════════════════════════════ -->
+  <script src="js/auth.js"></script>
+  <script src="js/emergency.js"></script>
+  <script src="js/expert-consultation.js"></script>
+  <script>
+    (function () {
+      if (!checkAuthState()) {
+        window.location.href = 'index.html';
+        return;
+      }
+      const user = getCurrentUser();
+      if (user) {
+        const navName  = document.getElementById('ecNavProfileName');
+        const navInit  = document.getElementById('ecNavProfileInitial');
+        const emName   = document.getElementById('em-user-name');
+        if (navName)  navName.textContent  = user.name;
+        if (navInit)  navInit.textContent  = user.name.charAt(0).toUpperCase();
+        if (emName)   emName.textContent   = user.name;
+      }
+      document.body.classList.add('ready');
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MediHub — Emergency Assistance is Active. Help is on the way." />
+  <title>MediHub — Emergency Active</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/emergency.css" />
+  <link rel="icon" type="image/png" href="assets/logo/medihub-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="emergency-body">
+
+  <div class="em-container">
+
+    <!-- ── Header ── -->
+    <div class="em-active-header">
+      <a href="home.html" class="em-back-btn" aria-label="Back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+
+      <div class="em-active-icon">
+        <img src="assets/ambulance/ambulance-icon.png" alt="Ambulance" onerror="this.parentElement.innerHTML='<svg width=&quot;28&quot; height=&quot;28&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;%23EF4444&quot; stroke-width=&quot;2&quot;><rect x=&quot;1&quot; y=&quot;3&quot; width=&quot;15&quot; height=&quot;13&quot; rx=&quot;1&quot;/><path d=&quot;M16 8h4l3 3v4h-7V8z&quot;/><circle cx=&quot;5.5&quot; cy=&quot;18.5&quot; r=&quot;2.5&quot;/><circle cx=&quot;18.5&quot; cy=&quot;18.5&quot; r=&quot;2.5&quot;/></svg>'" />
+      </div>
+
+      <div class="em-active-title-block">
+        <h1>Emergency Assistance Active</h1>
+        <p>Stay calm. Help is on the way.</p>
+        <p class="status-red">Responders have been notified and are heading to your location.</p>
+      </div>
+
+      <a href="home.html" class="em-close-btn" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </a>
+    </div>
+
+    <!-- ── Map Section ── -->
+    <div class="em-map-box section-gap">
+      <img src="assets/maps/emergency-map.png" alt="Emergency Map" class="em-map-img" onerror="this.style.display='none'; this.parentElement.style.background='#E2E8F0';" />
+      <!-- ETA Panel overlaid on map -->
+      <div class="em-eta-panel">
+        <div class="em-eta-label">ETA</div>
+        <div class="em-eta-time">7</div>
+        <div class="em-eta-unit">Minutes</div>
+        <hr class="em-eta-divider" />
+        <div class="em-eta-dist-label">Distance</div>
+        <div class="em-eta-dist-val">2.5 km Away</div>
+      </div>
+    </div>
+
+    <!-- ── Progress Timeline ── -->
+    <div class="em-timeline-card section-gap">
+      <div class="em-timeline">
+
+        <!-- Step 1: Call Received -->
+        <div class="em-step">
+          <div class="em-step-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h4>Call Received</h4>
+          <p>10:24 AM</p>
+        </div>
+
+        <!-- Step 2: Dispatcher Assigned -->
+        <div class="em-step">
+          <div class="em-step-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h4>Dispatcher Assigned</h4>
+          <p>10:25 AM</p>
+        </div>
+
+        <!-- Step 3: Ambulance On The Way (Active) -->
+        <div class="em-step step-active">
+          <div class="em-step-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h4>Ambulance On The Way</h4>
+          <p>10:26 AM</p>
+        </div>
+
+        <!-- Step 4: Arrived (Pending) -->
+        <div class="em-step step-pending">
+          <div class="em-step-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h4>Arrived</h4>
+          <p>Est. 10:33 AM</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Responder + Hospital Cards ── -->
+    <div class="em-grid-2 section-gap">
+
+      <!-- Responder Card -->
+      <div class="em-responder-card">
+        <div class="em-card-label">Responder</div>
+        <div class="em-responder-header">
+          <img src="assets/emergency/responder-photo.png" alt="Irvan Pratama" class="em-responder-photo" onerror="this.style.display='none';" />
+          <div>
+            <div class="em-responder-name">
+              Irvan Pratama
+              <span class="em-badge-pill">Paramedic</span>
+            </div>
+            <div class="em-responder-role">Emergency Medical Technician</div>
+            <div class="em-rating">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              4.9
+              <span style="font-weight:400;color:#64748B;">(128 reviews)</span>
+            </div>
+          </div>
+        </div>
+        <div class="em-detail-row">
+          <span class="em-detail-label">Unit</span>
+          <span class="em-detail-val">AMB-24</span>
+        </div>
+        <div class="em-detail-row">
+          <span class="em-detail-label">Phone</span>
+          <span class="em-detail-val">
+            +62 812-3456-7890
+            <button class="em-phone-btn" aria-label="Call Responder">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.58 4.2 2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </button>
+          </span>
+        </div>
+      </div>
+
+      <!-- Hospital Card -->
+      <div class="em-hospital-card">
+        <div class="em-card-label">Destination Hospital</div>
+        <img src="assets/hospitals/rs-pondok-indah.png" alt="RS Pondok Indah" class="em-hospital-photo" onerror="this.style.background='#E2E8F0';this.src='';" />
+        <div class="em-hospital-name">
+          RS Pondok Indah
+          <span class="em-badge-pill danger">Emergency Unit</span>
+        </div>
+        <div class="em-hospital-dist">2.6 km away</div>
+        <div class="em-addr-row">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Jl. Metro Duta Kav. UE, Jakarta Selatan
+        </div>
+        <div class="em-addr-row phone-link">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.58 4.2 2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          021-7654321
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Contact Notified ── -->
+    <div class="em-contact-card section-gap">
+      <img src="assets/emergency/contact-photo.png" alt="Robert Betsole" class="em-contact-photo" onerror="this.style.display='none';" />
+      <div class="em-contact-body">
+        <h4>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Emergency Contact Notified
+        </h4>
+        <div class="name">Robert Betsole (Officer)</div>
+        <div class="time">Message Sent &nbsp;·&nbsp; 10:25 AM</div>
+      </div>
+      <div class="em-contact-action">
+        <button class="btn-outline-green">View Details</button>
+      </div>
+    </div>
+
+    <!-- ── Quick Actions ── -->
+    <div class="em-quick-grid section-gap">
+
+      <button class="em-quick-btn">
+        <div class="q-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.58 4.2 2 2 0 0 1 3.55 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <h4>Call Dispatcher</h4>
+        <p>Talk to dispatcher</p>
+      </button>
+
+      <button class="em-quick-btn">
+        <div class="q-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h4>Live Chat</h4>
+        <p>Chat with team</p>
+      </button>
+
+      <button class="em-quick-btn">
+        <div class="q-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h4>Share Location</h4>
+        <p>Share live location</p>
+      </button>
+
+      <button class="em-quick-btn">
+        <div class="q-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h4>Notify Family</h4>
+        <p>Update family</p>
+      </button>
+
+    </div>
+
+    <!-- ── Cancel Section ── -->
+    <div class="em-cancel-section">
+      <div class="em-cancel-left">
+        <div class="em-cancel-shield">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="em-cancel-text">
+          <h4>Need to cancel?</h4>
+          <p>You can cancel this request within 20 seconds</p>
+        </div>
+      </div>
+      <button class="btn-cancel-req btn-cancel-action" onclick="cancelEmergencyRequest()">
+        Cancel Request (<span class="countdown-timer">20</span>)
+      </button>
+    </div>
+
+  </div><!-- /.em-container -->
+
+  <script src="js/auth.js"></script>
+  <script src="js/emergency.js"></script>
+</body>
+</html>
